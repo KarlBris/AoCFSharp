@@ -17,6 +17,7 @@
         <Compile Include="Day09.fs" />
         <Compile Include="Day10.fs" />
         <Compile Include="Program.fs" />
+        <Compile Include="Examples.fs" />
     </ItemGroup>
 
     <ItemGroup>

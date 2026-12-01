@@ -7,6 +7,7 @@
 
     <ItemGroup>
         <Compile Include="Day01.fs" />
+        <Compile Include="Examples.fs" />
         <Compile Include="Program.fs" />
     </ItemGroup>
 

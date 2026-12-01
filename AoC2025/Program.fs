@@ -1,6 +1,7 @@
 ﻿namespace AoC2025
 
 open AoC.TestRunner
+open AoC2025.Examples
 
 module Program =
     [<EntryPoint>]
