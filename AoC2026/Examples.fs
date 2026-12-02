@@ -18,10 +18,10 @@ module Examples =
     // Day2
     let input2() = getInput 2
 
-    let examples2_1 = [| "" |]
+    let examples2_1 = [| "obbvb"; "roygbv"; "vbgyor"; "vvvvvv" |]
 
-    let exampleResults2_1 = [| "" |]
+    let exampleResults2_1 = [| "16"; "11"; "30"; "35" |]
 
-    let examples2_2 = examples2_1
+    let examples2_2 = [| "rybryb"; "vrvbvg"; "groovyyoyo"; "roygbvroygbvroygbv" |]
 
-    let exampleResults2_2 = [| "" |]
+    let exampleResults2_2 = [| "32"; "33"; "55"; "103" |]
