@@ -7,7 +7,7 @@ module Day03 =
 
     type Square = Position * Position * Position * Position
 
-    // TODO: Put int Utils
+    // TODO: Put into Utils
     let parseInput (input: string) : Map<Position, unit> =
         input
         |> lines
