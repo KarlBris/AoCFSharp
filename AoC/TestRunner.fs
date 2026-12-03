@@ -13,6 +13,7 @@ module TestRunner =
             filename
             |> File.ReadAllText
             |> String.filter (fun c -> c <> '\r')
+            |> _.Trim()
         else
             failwith $"Input file {filename} not found"
 
