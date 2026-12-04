@@ -29,7 +29,7 @@ module TestRunner =
 
     let run (examples: string []) expectedResults realInput (func: string -> string) title =
         printfn title
-        printn (examples = null)
+
         if examples.Length = 0 then
             printfn "No examples found, running the real input..."
         else
