@@ -4,43 +4,42 @@ open AoC.Utils
 
 module Day04 =
 
-    let parseInput (input: string) : char option array array =
+    let parseInput (input: string) : char array array =
         input
         |> lines
         |> Array.map Array.ofSeq
-        |> Array.map (Array.map (fun c -> if c = '?' then None else Some c))
 
-    let trimIllegibleFront (barcode: char option array) : char option array =
-        let firstCharIndex = barcode |> Array.findIndex (fun c -> c <> None)
+    let trimIllegibleFront (barcode: char array) : char array =
+        let firstCharIndex = barcode |> Array.findIndex (fun c -> c <> '?')
 
         barcode[firstCharIndex..]
 
-    let trimIllegible (barcode: char option array) : char option array =
-        if barcode |> Array.forall _.IsNone then
+    let trimIllegible (barcode: char array) : char array =
+        if barcode |> Array.forall (fun c -> c = '?') then
             [||]
         else
             barcode |> Array.rev |> trimIllegibleFront |> Array.rev |> trimIllegibleFront
 
-    let rec combine (acc: char option list) (pairs: (char option * char option) list) : char option list option =
+    let rec combine (acc: char list) (pairs: (char * char) list) : char list option =
         match pairs with
         | [] -> acc |> List.rev |> Some
         | (a, b) :: ps ->
-            if a = b || a.IsNone || b.IsNone then
-                let elementToAdd = if a.IsNone then b else a
+            if a = b || a = '?' || b = '?' then
+                let elementToAdd = if a = '?' then b else a
 
                 let newAcc = elementToAdd :: acc
                 combine newAcc ps
             else
                 None
 
-    let rec combineBig (acc: char option array) (parts: char option array list) : char option array option =
+    let rec combineBig (acc: char array) (parts: char array list) : char array option =
         match parts with
         | [] -> Some acc
         | part :: ps ->
             let partPadded =
                 if part.Length < acc.Length then
                     let missing = acc.Length - part.Length
-                    let padding = Array.replicate missing None
+                    let padding = Array.replicate missing '?'
 
                     Array.append part padding
                 else
@@ -52,7 +51,7 @@ module Day04 =
             | None -> None
             | Some value -> combineBig (Array.ofList value) ps
 
-    let rec checkLoops (length: int) (barcode: char option array) : int =
+    let rec checkLoops (length: int) (barcode: char array) : int =
         if length = barcode.Length then
             length
         else
@@ -65,10 +64,10 @@ module Day04 =
             | None -> checkLoops (length + 1) barcode
             | Some value -> value.Length
 
-    let loopBarcode (barcode: char option array) : int =
+    let loopBarcode (barcode: char array) : int =
         if barcode.Length = 0 then 1 else checkLoops 1 barcode
 
-    let calculateCost (barcode: char option array) : int = barcode |> trimIllegible |> loopBarcode
+    let calculateCost (barcode: char array) : int = barcode |> trimIllegible |> loopBarcode
 
     let part1 (input: string) : string =
         input |> parseInput |> Array.map calculateCost |> Array.sum |> string
