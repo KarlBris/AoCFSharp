@@ -20,6 +20,8 @@ module Utils =
 
     let addPos ((ax, ay): Position) ((bx, by): Position) : Position = (ax + bx, ay + by)
 
+    let subtractPos ((ax, ay): Position) ((bx, by): Position) : Position = (ax - bx, ay - by)
+
     let manhattanDistance ((a, b): Position) ((x, y): Position) : int = (abs (a - x)) + (abs (b - y))
 
     let makeLineBetween ((aX, aY): Position) ((bX, bY): Position) : Position list =

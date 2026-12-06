@@ -58,3 +58,14 @@ module Examples =
     let examples5_2 = examples5_1
 
     let exampleResults5_2 = [| "35332647" |]
+
+    // Day6
+    let input6() = getInput 6
+
+    let examples6_1 = [| "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3" |]
+
+    let exampleResults6_1 = [| "6" |]
+
+    let examples6_2 = examples6_1
+
+    let exampleResults6_2 = [| "12,22" |]
