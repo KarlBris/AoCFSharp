@@ -69,3 +69,14 @@ module Examples =
     let examples6_2 = examples6_1
 
     let exampleResults6_2 = [| "12,22" |]
+
+    // Day7
+    let input7() = getInput 7
+
+    let examples7_1 = [| "A is at 10606,13707\nB is +17,-161 from A\nC is -91,+60 from D\nE is at 10379,13888\nG is +0,-0 from H\nSHOVEL is between F and C\nF is at 9960,13817\nD is between E and B" |]
+
+    let exampleResults7_1 = [| "10185,13797" |]
+
+    let examples7_2 = [||]
+
+    let exampleResults7_2 = [||]
