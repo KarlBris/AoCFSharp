@@ -80,3 +80,14 @@ module Examples =
     let examples7_2 = [||]
 
     let exampleResults7_2 = [||]
+
+    // Day8
+    let input8() = getInput 8
+
+    let examples8_1 = [| "Seed: abcde\nPassword start: 60\nPassword length: 8" |]
+
+    let exampleResults8_1 = [| "dceacbed" |]
+
+    let examples8_2 = examples8_1
+
+    let exampleResults8_2 = [| "edebcaac" |]
