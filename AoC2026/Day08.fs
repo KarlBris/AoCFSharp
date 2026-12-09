@@ -5,7 +5,7 @@ open AoC.Utils
 
 module Day08 =
 
-    let parseInput (input: string) : (string) * int64 * int64 =
+    let parseInput (input: string) : string * int64 * int64 =
         let split = input |> lines
 
         let seed = split[0] |> words |> (fun a -> a[1])
